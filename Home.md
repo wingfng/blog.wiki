@@ -1,5 +1,11 @@
-完成多个服务器的MySQL5.7数据服务安装和防火墙设置 系统环境
+完成多个服务器的MySQL5.7数据服务安装和防火墙设置 
 
+系统环境
+服务器	IP地址	操作系统	所需软件
+master主机	172.20.10.5	Centos 7 64位	ansible
+node1	172.20.10.6	Centos 7 64位	无
+node2	172.20.10.7	Centos 7 64位	无
+node3	172.20.10.8	Centos 7 64位	无
 
 具体操作 首先三台远程主机都已配置ssh-key授权，已打通ssh连接通道，并且都能正常ping通。 1、hosts文件添加主机组
 [dbservers]
@@ -31,16 +37,16 @@ wget https://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.
 4、创建关闭selinux的配置模板文件
 vim /etc/ansible/roles/mysql_install/templates/config.cfg
 
-# This file controls the state of SELinux on the system.
-# SELINUX= can take one of these three values:
-#     enforcing - SELinux security policy is enforced.
-#     permissive - SELinux prints warnings instead of enforcing.
-#     disabled - No SELinux policy is loaded.
+#- This file controls the state of SELinux on the system.
+#- SELINUX= can take one of these three values:
+#-     enforcing - SELinux security policy is enforced.
+#-     permissive - SELinux prints warnings instead of enforcing.
+#-     disabled - No SELinux policy is loaded.
 SELINUX=disabled
-# SELINUXTYPE= can take one of three values:
-#     targeted - Targeted processes are protected,
-#     minimum - Modification of targeted policy. Only selected processes are protected. 
-#     mls - Multi Level Security protection.
+#- SELINUXTYPE= can take one of three values:
+#-     targeted - Targeted processes are protected,
+#-     minimum - Modification of targeted policy. Only selected processes are protected. 
+#-     mls - Multi Level Security protection.
 SELINUXTYPE=targeted 
 
 
