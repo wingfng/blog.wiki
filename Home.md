@@ -37,17 +37,17 @@ wget https://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.
 4、创建关闭selinux的配置模板文件
 vim /etc/ansible/roles/mysql_install/templates/config.cfg
 
-#- This file controls the state of SELinux on the system.
-#- SELINUX= can take one of these three values:
-#-     enforcing - SELinux security policy is enforced.
-#-     permissive - SELinux prints warnings instead of enforcing.
-#-     disabled - No SELinux policy is loaded.
-SELINUX=disabled
-#- SELINUXTYPE= can take one of three values:
-#-     targeted - Targeted processes are protected,
-#-     minimum - Modification of targeted policy. Only selected processes are protected. 
-#-     mls - Multi Level Security protection.
-SELINUXTYPE=targeted 
+`## This file controls the state of SELinux on the system.`
+`## SELINUX= can take one of these three values:`
+`##     enforcing - SELinux security policy is enforced.`
+`##     permissive - SELinux prints warnings instead of enforcing.`
+`##     disabled - No SELinux policy is loaded.`
+`SELINUX=disabled`
+`##  SELINUXTYPE= can take one of three values:`
+`##      targeted - Targeted processes are protected,`
+`##      minimum - Modification of targeted policy. Only selected processes are protected. `
+`##      mls - Multi Level Security protection.`
+`SELINUXTYPE=targeted`
 
 
 5、创建mysql的配置模板文件 vim /etc/ansible/roles/mysql_install/templates/my.cnf
